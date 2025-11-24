@@ -1,5 +1,12 @@
 import React from 'react';
 
+// 1. InfoCard 컴포넌트의 Props 타입을 정의합니다.
+interface InfoCardProps {
+  title: string;
+  value: string | number;
+  icon: React.ReactNode; // 아이콘은 문자열이나 JSX 요소를 받을 수 있습니다. (여기서는 이모지 문자열을 받음)
+}
+
 // Main application component
 export default function App() {
   // --- Placeholder Data ---
@@ -9,8 +16,8 @@ export default function App() {
   const contractAddress = "0xecD47d9F9121E7F235Ea5169189597Ab3790bdAd"; // Example/Placeholder Contract Address
   const ownerAddress = "0x9a473cb6931e208c881d61829000bd0f8437fd5c";       // Example/Placeholder Owner Address
 
-  // Helper component for displaying address information
-  const InfoCard = ({ title, value, icon }) => (
+  // 2. InfoCard 컴포넌트에 InfoCardProps 타입을 적용합니다.
+  const InfoCard = ({ title, value, icon }: InfoCardProps) => ( // <-- InfoCardProps 적용
     <div className="p-4 bg-zinc-100 dark:bg-zinc-800 rounded-xl shadow-lg w-full transition-all duration-300 hover:shadow-xl">
       <div className="flex items-center gap-3 mb-2">
         {/* Placeholder for an icon (using Lucide style concept, but only text here) */}
